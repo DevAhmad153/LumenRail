@@ -1,10 +1,10 @@
 {
-  "$comment": "Accepted dependency risks for the CI vulnerability scan (scripts/audit-dependencies.mjs). See the 'Dependency Vulnerability Policy' section in SECURITY.md. Suppressions are temporary, must carry a justification, and expire — adding an entry here does NOT silence new advisories.",
+  "$comment": "Accepted dependency risks for the CI vulnerability scan (scripts/audit-dependencies.mjs). See the Dependency Vulnerability Policy section in SECURITY.md. Suppressions are temporary, must carry a justification, and expire.",
   "suppressions": [
     {
       "id": "GHSA-ggr8-5vv4-36mx",
       "package": "deepmerge-ts",
-      "reason": "DeepmergeTS stack exhaustion (CWE-674) only triggers on recursive object graphs, which the Prisma CLI never feeds into deepmerge; no patched deepmerge-ts >= 8.0.0 is published and @prisma/config (npm latest) still pins 7.1.5, so no fix is available upstream. Dev/tooling-only exposure — not reachable from the app runtime.",
+      "reason": "DeepmergeTS stack exhaustion (CWE-674) only triggers on recursive object graphs, which the Prisma CLI never feeds into deepmerge; no patched deepmerge-ts >= 8.0.0 is published and @prisma/config (npm latest) still pins 7.1.5, so no fix is available upstream. Dev/tooling-only exposure - not reachable from the app runtime.",
       "expires": "2027-01-01",
       "tracking": "https://github.com/advisories/GHSA-ggr8-5vv4-36mx"
     },
@@ -12,6 +12,53 @@
       "package": "@prisma/config",
       "reason": "Transitive path of GHSA-ggr8-5vv4-36mx (deepmerge-ts 7.1.5). Same justification: Prisma CLI config merging, dev tooling only, no upstream fix yet.",
       "expires": "2027-01-01"
+    },
+    {
+      "id": "GHSA-82x6-q7mm-w9cf",
+      "package": "toml",
+      "reason": "toml-node uncontrolled recursion via @stellar/stellar-sdk. Fix requires upgrading stellar-sdk to v17 (breaking API changes). Exposure limited to parsing developer-controlled TOML config in stellar-sdk internals - not user-supplied input.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-82x6-q7mm-w9cf"
+    },
+    {
+      "id": "GHSA-v5mp-jgw5-2x6j",
+      "package": "toml",
+      "reason": "toml-node prototype pollution via @stellar/stellar-sdk <=15.1.0. No fix without breaking stellar-sdk v17 upgrade. Same justification as GHSA-82x6-q7mm-w9cf.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-v5mp-jgw5-2x6j"
+    },
+    {
+      "id": "GHSA-4qx8-w7c3-pj3p",
+      "package": "toml",
+      "reason": "toml-node quadratic-complexity DoS via @stellar/stellar-sdk <=15.1.0. No fix without breaking stellar-sdk v17 upgrade. Same justification as GHSA-82x6-q7mm-w9cf.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-4qx8-w7c3-pj3p"
+    },
+    {
+      "id": "GHSA-9j65-hcg3-gc64",
+      "package": "toml",
+      "reason": "toml-node quadratic-complexity DoS via long dotted keys via @stellar/stellar-sdk <=15.1.0. No fix without breaking stellar-sdk v17 upgrade. Same justification as GHSA-82x6-q7mm-w9cf.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-9j65-hcg3-gc64"
+    },
+    {
+      "id": "GHSA-9qmh-m7c6-f92p",
+      "package": "toml",
+      "reason": "toml-node CPU DoS via unbounded integer literals via @stellar/stellar-sdk <=15.1.0. No fix without breaking stellar-sdk v17 upgrade. Same justification as GHSA-82x6-q7mm-w9cf.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-9qmh-m7c6-f92p"
+    },
+    {
+      "id": "GHSA-h895-cgqg-jf52",
+      "package": "toml",
+      "reason": "toml-node prototype pollution via __proto__ key-path via @stellar/stellar-sdk <=15.1.0. No fix without breaking stellar-sdk v17 upgrade. Same justification as GHSA-82x6-q7mm-w9cf.",
+      "expires": "2027-06-01",
+      "tracking": "https://github.com/advisories/GHSA-h895-cgqg-jf52"
+    },
+    {
+      "package": "@stellar/stellar-sdk",
+      "reason": "Transitive path of toml advisories. @stellar/stellar-sdk <=15.1.0 depends on vulnerable toml. Fix requires v17 upgrade which is a breaking change. TOML is parsed from developer-controlled network configs, not user input.",
+      "expires": "2027-06-01"
     }
   ]
 }

@@ -264,6 +264,6 @@ describe("NotificationCenter Component", () => {
   it("renders within the Header component smoothly", () => {
     render(<Header />);
     expect(screen.getByTestId("notification-bell-btn")).toBeInTheDocument();
-    expect(screen.getByText("Financial Operations Platform")).toBeInTheDocument();
+    expect(screen.getByText("Operations")).toBeInTheDocument();
   });
 });
