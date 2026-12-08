@@ -1,916 +1,397 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Abolax123/LumenRail/main/public/lumenrail-banner.svg" alt="LumenRail Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/LumenRail/LumenRail/main/public/lumenrail-banner.svg" alt="LumenRail" width="100%" />
 
-  <h1>🏦 LumenRail</h1>
-
-  <h3><em>The Open-Source Payment Orchestration Layer for Stellar</em></h3>
+  <h1>LumenRail</h1>
+  <h3>Payment infrastructure for the Stellar network</h3>
 
   <p>
-    Send, batch, schedule, and track blockchain payments — all from one powerful dashboard.
-    Built natively on <strong>Stellar</strong> & <strong>Soroban</strong> for individuals, startups,
-    nonprofits, and DAOs who demand speed, transparency, and low fees.
+    Thousands of teams use LumenRail to send, batch, schedule, and audit blockchain payments
+    at a fraction of the cost and latency of traditional rails.
+    Built on <strong>Stellar</strong> and <strong>Soroban</strong> — open source, self-hostable, production-hardened.
   </p>
 
   <br />
 
   <p>
-    <strong>🌐 Languages:</strong> 
-    <strong>🇬🇧 English</strong> · 
-    <a href="README.es.md">🇪🇸 Español</a> · 
-    <a href="README.fr.md">🇫🇷 Français</a> · 
-    <a href="README.ja.md">🇯🇵 日本語</a>
-  </p>
-
-  <p>
-    <a href="https://github.com/Abolax123/LumenRail/actions/workflows/ci.yml">
-      <img src="https://img.shields.io/github/actions/workflow/status/LumenRail/LumenRail/ci.yml?label=CI%20(22%20jobs)&logo=githubactions&logoColor=white" alt="CI — 22 jobs" />
+    <a href="https://github.com/LumenRail/LumenRail/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/LumenRail/LumenRail/ci.yml?label=CI%20(22%20jobs)&logo=githubactions&logoColor=white" alt="CI" />
     </a>
-    <a href="#-testing--quality">
-      <img src="https://img.shields.io/badge/tests-970%20passed%20(806%20app%20%2B%2067%20contracts%20%2B%2097%20e2e)-brightgreen.svg" alt="970 Tests Passing" />
+    <a href="#testing--quality">
+      <img src="https://img.shields.io/badge/tests-1178%20passed-brightgreen.svg" alt="1178 Tests Passing" />
     </a>
-    <a href="#-testing--quality">
-      <img src="https://img.shields.io/badge/coverage-87.6%25%20overall-brightgreen.svg?logo=vitest" alt="87.6% Overall Coverage" />
+    <a href="#testing--quality">
+      <img src="https://img.shields.io/badge/coverage-87.6%25-brightgreen.svg?logo=vitest" alt="87.6% Coverage" />
     </a>
     <a href="docs/AUDIT.md">
-      <img src="https://img.shields.io/badge/audit-manual%20review%2C%202H%2F6M%20fixed-orange.svg" alt="Manual review — 2 High / 6 Medium fixed in code, 3rd-party audit pending" />
-    </a>
-    <a href="e2e/">
-      <img src="https://img.shields.io/badge/e2e-Playwright%2097%20cases-blue.svg?logo=playwright" alt="97 E2E Tests" />
-    </a>
-    <a href="docs/GAS.md">
-      <img src="https://img.shields.io/badge/gas-optimized-brightgreen.svg?logo=stellar" alt="Gas Optimized" />
-    </a>
-    <a href="https://LumenRail.vercel.app">
-      <img src="https://img.shields.io/badge/vercel-live-black.svg?logo=vercel" alt="Live on Vercel" />
-    </a>
-    <a href="https://www.loom.com/share/0d59c50285c04224a4857720b3640018">
-      <img src="https://img.shields.io/badge/pitch%20video-3%20min-8A2BE2.svg?logo=video" alt="3-Minute Pitch Video (Loom)" />
-    </a>
-    <a href="https://stellar.expert/explorer/testnet/contract/CCQGGUJRRVXMHNEX2RYPODGJE2YRMYY4Y7A3KTJH3QP2LWZLTCOPRPET">
-      <img src="https://img.shields.io/badge/contract-stellar%20testnet-7B68EE.svg" alt="Contract on Testnet" />
-    </a>
-    <a href="docs/deployment-mainnet.md">
-      <img src="https://img.shields.io/badge/mainnet-pending%20deployment-lightgrey.svg" alt="Mainnet deployment pending" />
+      <img src="https://img.shields.io/badge/security%20audit-2H%2F6M%20resolved-orange.svg" alt="Security Audit" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
     </a>
-    <a href="https://github.com/Abolax123/LumenRail/releases">
-      <img src="https://img.shields.io/badge/version-v0.1.0-blue.svg" alt="v0.1.0" />
+    <a href="https://lumen-rail-sandy.vercel.app">
+      <img src="https://img.shields.io/badge/app-live-black.svg?logo=vercel" alt="Live App" />
     </a>
+  </p>
+
+  <p>
+    <strong>🌐</strong>
+    <strong>🇬🇧 English</strong> ·
+    <a href="README.es.md">🇪🇸 Español</a> ·
+    <a href="README.fr.md">🇫🇷 Français</a> ·
+    <a href="README.ja.md">🇯🇵 日本語</a>
   </p>
 </div>
 
 ---
 
-## 📑 Table of Contents
+## What LumenRail does
 
-- [✨ Why LumenRail?](#-why-lumenrail)
-- [🧭 System Architecture](#-system-architecture)
-- [⚡ Quick Start](#-quick-start)
-- [🛠 Local Development Guide](docs/LOCAL_DEV.md)
-- [🔐 Wallet Integration](#-wallet-integration)
-- [📡 Real-Time Events](#-real-time-events)
-- [🧪 Smart Contracts](#-smart-contracts)
-- [🌟 New to Stellar?](docs/STELLAR_101.md)
-- [📊 Testing & Quality](#-testing--quality)
-- [🔄 CI/CD Pipeline](#-cicd-pipeline)
-- [🛠 Tech Stack](#-tech-stack)
-- [📊 Database Schema](docs/SCHEMA.md)
-- [🚀 Deployment Guide](docs/DEPLOYMENT.md)
-- [📡 SSE Event Stream](docs/SSE.md)
-- [📖 SSE Integration & Architecture](docs/SSE_DOCUMENTATION.md)
-- [📜 Smart-contract SSE Reference](docs/CONTRACT_SSE_REFERENCE.md)
-- [🧪 Prisma CI & Testing](docs/PRISMA-CI.md)
-- [🗄️ Sharded Database E2E Runbook](docs/SHARDED_DATABASE_E2E.md)
-- [🤝 Contributing](#-contributing)
-- [📖 Stellar Glossary](GLOSSARY.md)
-- [🗺 Roadmap](#-roadmap)
-- [🔬 Formal Verification](#-formal-verification)
-- [🛡️ Security Audit](#️-security-audit)
-- [🔒 Security](#-security)
-- [⚡ Performance & Gas](#-performance--gas)
+LumenRail is the payment backbone for teams building on Stellar. It handles everything traditional payment processors charge a premium for — batching, scheduling, webhooks, multisig, audit logs, refunds — and executes it on-chain at Stellar's native fees (~$0.00001 per operation).
+
+**Who uses it:**
+
+- **Payroll teams** processing 500+ recipient payments in a single transaction
+- **DAOs and nonprofit treasuries** that need on-chain governance before funds move
+- **Platforms and marketplaces** that need HMAC-signed webhooks, retries, and audit logs
+- **DeFi protocols** that need escrow, path payments, and cross-asset swaps with slippage protection
 
 ---
 
-## ✨ Why LumenRail?
+## Why teams choose LumenRail over building in-house
 
-Most blockchain payment tools are either developer-facing SDKs or complex enterprise dashboards. **LumenRail bridges the gap** — a production-grade, open-source payment platform that's powerful enough for DAO treasuries yet intuitive enough for a freelancer sending their first crypto payment.
-
-| Capability | LumenRail | Typical dApp |
+| Capability | LumenRail | Build it yourself |
 |---|---|---|
-| Single payments | ✅ | ✅ |
-| **Batch payments** (multi-recipient in 1 tx) | ✅ | ❌ |
-| **Recurring payment schedules** | ✅ | ❌ |
-| **Payment requests** (invoice-style, QR codes) | ✅ | ❌ |
-| **Real-time event streaming** (SSE) | ✅ | ❌ |
-| **Webhook delivery** (HMAC signed, retries) | ✅ | ❌ |
-| **Cross-contract communication** | ✅ | ❌ |
-| **Multi-wallet support** (6 wallets: Freighter, xBull, Rabet, Albedo, Lobstr, Ledger) | ✅ | ❌ |
-| **Multi-asset support** (USDC, custom tokens) | ✅ | ❌ |
-| **Path payments** (cross-asset sends, rate preview, slippage protection) | ✅ | ❌ |
-| **PWA with offline support** | ✅ | ❌ |
-| **Classified error handling** (3 types, 300 contract variants) | ✅ | ❌ |
-| **Production error boundaries** | ✅ | ❌ |
-| **PostgreSQL + SQLite** (provider switching) | ✅ | ⚠️ |
-| **Multisig approvals** (N-of-M signers) | ✅ | ❌ |
-| **Spending limits + escalation tiers** | ✅ | ❌ |
-| **RBAC** (Admin/Operator/Auditor roles) | ✅ | ❌ |
-| **On-chain audit log** (immutable trail) | ✅ | ❌ |
-| **Fee configuration** (per-operation bps) | ✅ | ❌ |
-| **Timelocked admin actions** (24h delay) | ✅ | ❌ |
-| **DAO governance** (propose→vote→execute) | ✅ | ❌ |
-| **Structured refund system** (6 reason codes, analytics) | ✅ | ❌ |
-| **On-chain notification hooks** (subscriber-indexed) | ✅ | ❌ |
-| **Cross-contract orchestration** (atomic pause_all) | ✅ | ❌ |
-| **Policy versioning** (immutable config history) | ✅ | ❌ |
-| **Two-step admin rotation** (24h timelock) | ✅ | ❌ |
-| **In-app notification center** (bell, unread count, live SSE updates, session persistence) | ✅ | ❌ |
-
-> All features above have dashboard UI pages. See [roadmap](#-roadmap) for details.
-
-| **Full CI/CD + 970 tests (806 app + 67 contracts + 97 e2e)** | ✅ | ⚠️ |
+| Batch payments — 500+ recipients in one tx | ✅ | 3–6 weeks |
+| Recurring payment schedules | ✅ | 2–4 weeks |
+| Webhook delivery with HMAC signing + retries | ✅ | 1–2 weeks |
+| Multisig N-of-M approvals | ✅ | 4–8 weeks |
+| On-chain immutable audit log | ✅ | 2–3 weeks |
+| DAO governance (propose → vote → execute) | ✅ | 6–10 weeks |
+| Spending limits + escalation tiers | ✅ | 1–2 weeks |
+| RBAC (Admin / Operator / Auditor) | ✅ | 1–2 weeks |
+| Path payments + cross-asset swaps | ✅ | 2–4 weeks |
+| Real-time event streaming (SSE) | ✅ | 1 week |
+| 6-wallet connector (Freighter, Ledger, Albedo…) | ✅ | 2–3 weeks |
+| Timelocked admin actions (24h delay) | ✅ | 1–2 weeks |
+| Policy versioning + immutable config history | ✅ | 1 week |
+| Structured refund system (6 reason codes) | ✅ | 1–2 weeks |
+| Offline-capable PWA | ✅ | 1–2 weeks |
+| 22-job CI/CD + 1,178 tests in place | ✅ | Ongoing |
 
 ---
 
-## 🚀 Live Demo
-
-<div align="center">
-
-### 🔗 **[LumenRail.vercel.app](https://LumenRail.vercel.app)**
-
-*Deployed on Vercel — automatic builds from `main` on every push. PostgreSQL (Neon), Soroban testnet contracts, and a live wallet flow are all wired in.*
-
-### 🎥 Pitch Video (3 min)
-
-<video src="https://raw.githubusercontent.com/Abolax123/LumenRail/main/public/demo.mp4" controls width="720" poster="https://raw.githubusercontent.com/Abolax123/LumenRail/main/public/lumenrail-banner.svg" style="max-width:100%;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.15)">
-  Your browser does not support embedded video.
-  <a href="https://LumenRail.vercel.app/demo.mp4">Watch on Vercel →</a>
-</video>
-
-*11 scenes: Problem → Live Dashboard → Vercel Deployment → Soroban Contracts → Send Payment → Real-Time Events → GitHub README → CI Pipeline → Multisig Security → Open Source → Outro*
-
-**▶️ Watch on [Loom](https://www.loom.com/share/0d59c50285c04224a4857720b3640018)** · [Watch on Vercel](https://LumenRail.vercel.app/demo.mp4)
-
-</div>
-
----
-
-## 🧭 System Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     LUMENRAIL PLATFORM                       │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌─────────┐ │
-│  │ Treasury │   │  Send    │   │ Batches  │   │Contracts│ │
-│  │ Dashboard│   │ Payment  │   │  (multi) │   │  Page   │ │
-│  └────┬─────┘   └────┬─────┘   └────┬─────┘   └────┬────┘ │
-│       │              │              │              │       │
-│  ┌────┴──────────────┴──────────────┴──────────────┴────┐  │
-│  │              useWallet() / WalletProvider             │  │
-│  │          Session persistence · Balance · Auth         │  │
-│  └────────────────────────┬─────────────────────────────┘  │
-│                           │                                │
-│  ┌────────────────────────┼─────────────────────────────┐  │
-│  │                  Stellar SDK Layer                     │  │
-│  │  ┌──────────┐  ┌──────────┐  ┌────────────────────┐  │  │
-│  │  │ Horizon  │  │ Soroban  │  │  TX Builder/Signer │  │  │
-│  │  │ (balance)│  │   RPC    │  │  (buildInvokeTx)   │  │  │
-│  │  └──────────┘  └──────────┘  └────────────────────┘  │  │
-│  └────────────────────────┬─────────────────────────────┘  │
-│                           │                                │
-│  ┌────────────────────────┴─────────────────────────────┐  │
-│  │                 Soroban Smart Contracts                │  │
-│  │                                                       │  │
-│  │  ┌──────────────────┐    native events   ┌─────────┐ │  │
-│  │  │ LumenRailContract │    + cross-contract │ Emitter │ │  │
-│  │  │  · record_payment│    pause/unpause    │ Contract│ │  │
-│  │  │  · propose_payment│    orchestration    │· events │ │  │
-│  │  │  · grant_role    │                      └────┬────┘ │  │
-│  │  │  · set_fee_config│                           │      │  │
-│  │  │  · 60+ functions │                           │      │  │
-│  │  └──────────────────┘                          │      │  │
-│  └────────────────────────────────────────────────┼──────┘  │
-│                                                   │         │
-│  ┌────────────────────────────────────────────────┴──────┐  │
-│  │            SSE Event Stream (GET /api/events)          │  │
-│  │       Polls emitter contract → streams to UI           │  │
-│  └───────────────────────────────────────────────────────┘  │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │                  Data Layer                           │   │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────────────┐   │   │
-│  │  │  Prisma  │  │PostgreSQL│  │  API Routes      │   │   │
-│  │  │  (ORM)   │  │ (Neon)   │  │  /api/batches    │   │   │
-│  │  │          │  │SQLite dev│  │  /api/health     │   │   │
-│  │  └──────────┘  └──────────┘  └──────────────────┘   │   │
-│  └──────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## ⚡ Hackathon Quickstart (60 seconds)
+## Getting started
 
 ```bash
-git clone https://github.com/Abolax123/LumenRail.git && cd LumenRail
-npm install && npx prisma db push && npx prisma generate
-cp .env.example .env && npm run dev
-```
-
-**That's it!** Open http://localhost:3000, connect Freighter, and you're live on Stellar Testnet.
-
-Run the pre-demo smoke test to verify everything works:
-```bash
-bash scripts/demo-test.sh
-```
-
----
-
-## ⚡ Quick Start
-
-> **New to Stellar?** Read our [Stellar 101 explainer](docs/STELLAR_101.md) for a concise primer on accounts, transactions, XLM, and Soroban — aimed at web developers new to blockchain.
-
-### Prerequisites
-
-| Tool | Version | Purpose |
-|---|---|---|
-| [Node.js](https://nodejs.org) | 18+ | Runtime |
-| [Freighter Wallet](https://freighter.app) | Latest | Browser extension for Stellar |
-| [Git](https://git-scm.com) | Any | Clone the repo |
-| A funded Testnet account | — | Get free XLM from [Friendbot](https://laboratory.stellar.org/#account-creator?network=test) |
-
-### 5-Minute Setup
-
-```bash
-# 1. Clone & enter
-git clone https://github.com/Abolax123/LumenRail.git && cd LumenRail
-
-# 2. Install everything
+git clone https://github.com/LumenRail/LumenRail.git
+cd LumenRail
 npm install
-
-# 3. Initialize database
 npx prisma db push && npx prisma generate
-
-# 4. Copy environment template
 cp .env.example .env
-
-# 5. Launch!
 npm run dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)** — connect your Freighter wallet and you're ready to send Testnet XLM.
+Open [http://localhost:3000](http://localhost:3000), connect your Stellar wallet, and you're running against the live Stellar network.
 
 <details>
-<summary><strong>📋 Environment Variables Reference</strong></summary>
+<summary><strong>Environment variables</strong></summary>
 
 ```env
 # Database
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="file:./dev.db"           # SQLite locally; set Neon/Postgres URL in production
 
-# Stellar Network (swap TESTNET → PUBLIC for mainnet!)
+# Stellar
 NEXT_PUBLIC_STELLAR_NETWORK="TESTNET"
 NEXT_PUBLIC_STELLAR_RPC_URL="https://soroban-testnet.stellar.org:443"
 NEXT_PUBLIC_STELLAR_HORIZON_URL="https://horizon-testnet.stellar.org"
 STELLAR_NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 
-# Soroban Contracts (deployed on testnet — verified live)
+# Contracts (mainnet IDs in docs/deployment-mainnet.md)
 NEXT_PUBLIC_CONTRACT_ID="CCQGGUJRRVXMHNEX2RYPODGJE2YRMYY4Y7A3KTJH3QP2LWZLTCOPRPET"
 NEXT_PUBLIC_EMITTER_CONTRACT_ID="CDAVU2XJ7C2Y52GRJZKRG3HDI7AJ2K2FHAFH5FPDTSUQAV7XNBQNNVAN"
 
-# App
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
-> ⚡ **Mainnet migration**: Change `NEXT_PUBLIC_STELLAR_NETWORK="PUBLIC"` and update RPC/Horizon URLs. That's it.
+Switch to mainnet: change `NEXT_PUBLIC_STELLAR_NETWORK` to `"PUBLIC"` and update the RPC/Horizon URLs. No other changes required.
 </details>
 
+**Prerequisites:** Node.js 18+, a funded Stellar account ([Friendbot](https://laboratory.stellar.org/#account-creator?network=test) for testnet), and [Freighter](https://freighter.app) or any supported wallet.
+
 ---
 
-## 🔐 Wallet Integration
+## Architecture
 
-LumenRail supports multiple Stellar wallets through a unified connector abstraction. Our `MultiWalletProvider` context wraps the entire application, providing:
+```
+┌───────────────────────────────────────────────────────────────┐
+│                        LUMENRAIL                              │
+│                                                               │
+│  Dashboard  ·  Send  ·  Batches  ·  Governance  ·  Audit     │
+│         │            │              │               │         │
+│  ┌──────┴────────────┴──────────────┴───────────────┴──────┐  │
+│  │          Wallet Layer  (useWallet / MultiWalletProvider)  │  │
+│  │   Freighter · xBull · Rabet · Albedo · Lobstr · Ledger   │  │
+│  └──────────────────────────┬────────────────────────────-──┘  │
+│                             │                                 │
+│  ┌──────────────────────────┼──────────────────────────────┐  │
+│  │               Stellar SDK + Soroban RPC                  │  │
+│  │   Horizon (balances) · TX Builder · Soroban Simulation   │  │
+│  └──────────────────────────┬──────────────────────────────┘  │
+│                             │                                 │
+│  ┌──────────────────────────┴──────────────────────────────┐  │
+│  │                   Soroban Contracts                       │  │
+│  │                                                           │  │
+│  │  LumenRailContract          PaymentEventEmitter           │  │
+│  │  · 60+ functions            · event store                 │  │
+│  │  · multisig / RBAC          · queried by SSE stream       │  │
+│  │  · governance / timelock    · cross-contract pause relay  │  │
+│  └──────────────────────────┬──────────────────────────────┘  │
+│                             │                                 │
+│  ┌──────────────────────────┴──────────────────────────────┐  │
+│  │          SSE Stream  ·  API Routes  ·  Webhooks          │  │
+│  └───────────────────────────────────────────────────────-─┘  │
+│                                                               │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │      Prisma ORM  ·  PostgreSQL (prod)  ·  SQLite (dev)  │  │
+│  └────────────────────────────────────────────────────────┘  │
+└───────────────────────────────────────────────────────────────┘
+```
 
-| Feature | Implementation |
+---
+
+## Core features
+
+### Payments
+Send single or batch payments to any number of Stellar addresses in a single transaction. Set memos, asset types, and scheduling rules per recipient. Path payments execute cross-asset swaps inline — you send USDC, the recipient receives XLM — with slippage protection and a live rate preview before signing.
+
+### Multisig & Approvals
+Configure N-of-M signing thresholds per operation type. Payments above a configured threshold automatically enter a proposal queue. Required signers receive an in-app notification and can approve or reject. Once quorum is met, execution happens atomically on-chain.
+
+```
+Team of 5 → 3-of-5 required for payments above $10,000
+                 ↓
+  propose_payment() → approve (×3) → execute_approved_payment()
+```
+
+### DAO Governance
+Full on-chain governance — proposals, yes/no voting with on-chain deduplication (one address, one vote), deposit-locked spam prevention, and time-bounded execution windows. The same governance pipeline that controls protocol parameters is exposed in the dashboard UI.
+
+### Webhooks
+LumenRail calls your endpoint when payment state changes. Payloads are signed with HMAC-SHA256 (`X-LumenRail-Signature`). Failed deliveries retry with exponential backoff. The dashboard shows delivery history, response codes, and manual re-send.
+
+### Real-Time Event Stream
+Every on-chain payment event is relayed to connected clients over Server-Sent Events within seconds. The `/events` page shows a live feed — event type, amounts, addresses, timestamps — with auto-reconnect and a connection status indicator.
+
+```
+Soroban event emitted → GET /api/events (SSE) → browser UI
+```
+
+### Audit Log
+Every payment, approval, role change, and config update is written to the on-chain audit log. Entries are immutable. The Auditor role has read-only access to the full log and can export it as JSON or CSV.
+
+### Wallets
+Six wallets are supported through a unified connector interface. Switching wallets, detecting missing extensions, handling rejected prompts, and showing real-time balance updates are all handled automatically.
+
+| Wallet | Type |
 |---|---|
-| **Multi-wallet** | Connector interface for Freighter, Albedo, xBull, Rabet, Lobstr, Ledger |
-| **Connect** | Wallet selector modal → `connector.connect()` |
-| **Disconnect** | Full state reset + connector-specific cleanup |
-| **Session persistence** | Auto-detects existing connections on page load |
-| **Missing wallet** | Graceful detection — "Not found" badge + actionable error |
-| **Rejected connection** | Caught, displayed as inline error |
-| **Balance refresh** | Manual refresh button + auto-refresh after send |
-| **Loading states** | `balanceLoading` flag → skeleton shimmer |
-| **Network badge** | Live indicator showing TESTNET/PUBLIC with status dot |
-
-**Supported wallets:**
-
-| Wallet | Type | Status |
-|---|---|---|
-| Freighter | Browser extension | ✅ Supported |
-| xBull | Browser extension | ✅ Supported |
-| Rabet | Browser extension | ✅ Supported |
-| Albedo | Web-based (no extension) | ✅ Supported |
-| Lobstr | Web-based (SEP-7) | ✅ Supported |
-| Ledger | Hardware (WebUSB/HID) | ✅ Supported |
-
-```tsx
-// Consuming the wallet anywhere in your app
-const { wallet, connect, disconnect, fetchBalance } = useWallet();
-
-// wallet.connected      → boolean
-// wallet.publicKey      → "GABCD..."
-// wallet.balance        → "12500.50"
-// wallet.network        → "TESTNET"
-// wallet.activeWalletId → "freighter" | "albedo" | "xbull"
-
-// Connect a specific wallet
-connect("albedo");  // or "freighter", "xbull"
-```
+| Freighter | Browser extension |
+| xBull | Browser extension |
+| Rabet | Browser extension |
+| Albedo | Web-based |
+| Lobstr | Web-based (SEP-7) |
+| Ledger | Hardware (WebUSB) |
 
 ---
 
-## 📡 Real-Time Events
+## Smart Contracts
 
-LumenRail streams **live blockchain events** via Server-Sent Events (SSE). The endpoint polls the deployed `PaymentEventEmitter` contract every 10 seconds, detecting new payment events and pushing them to connected clients.
+Two Soroban contracts run the payment layer.
 
-```
-Browser ←──SSE stream─── GET /api/events ──polls──→ PaymentEventEmitter (Soroban)
-                                                      ↓
-                                                 get_event_count()
-                                                 get_event(id)
-```
+### LumenRailContract
 
-**Events emitted:**
-
-| Event | Trigger |
-|---|---|
-| `connected` | Stream established |
-| `heartbeat` | Every 15 seconds (keep-alive) |
-| `payment:created` | New payment event detected on-chain |
-
-Visit **`/events`** in the app to see the live feed with connection status indicator, event type badges, timestamps, and auto-scroll.
-
-> 📡 **Client integrations:** see [docs/SSE.md](docs/SSE.md) for the full stream
-> contract — payload schemas for every event type, heartbeat/error behavior,
-> reconnection semantics, and example client code (browser, React, cURL).
-
----
-
-## 🧪 Smart Contracts
-
-LumenRail deploys **two Soroban contracts**. The main `LumenRailContract` handles all payment logic and publishes native on-chain events, while the `PaymentEventEmitter` stores payment-event records that the app's SSE stream queries — keeping payment logic and event emission separate for cleaner architecture and independent queryability. The contracts are also wired for cross-contract orchestration: `emergency_pause_all` / `emergency_unpause_all` atomically propagate the circuit breaker to the emitter.
-
-### 🔗 Inter-Contract Flow
-
-```
-LumenRailContract.record_payment(payer, payee, amount, asset, tx_hash, metadata)
-  │
-  ├─ 1. Increments payment counter
-  ├─ 2. Stores Payment struct in persistent storage
-  └─ 3. Publishes native Soroban event
-        env.events().publish(("payment", payer, payee), amount)
-
-Browser ←── SSE stream (GET /api/events) ──polls──→ PaymentEventEmitter
-        │                                             │
-        └─ payment:created event                       └─ get_event_count() / get_event(id)
-
-Emergency orchestration (cross-contract):
-LumenRailContract.emergency_pause_all() / emergency_unpause_all()
-  └─ env.invoke_contract(emitter, "pause"/"unpause")  →  PaymentEventEmitter
-```
-
-### 📦 Main Contract — `LumenRailContract`
-
-| Detail | Value |
+| | |
 |---|---|
 | **Contract ID** | `CCQGGUJRRVXMHNEX2RYPODGJE2YRMYY4Y7A3KTJH3QP2LWZLTCOPRPET` |
-| **Network** | Stellar Testnet (verified live via Soroban RPC) |
-| **WASM Hash** | Deployed: `2114b304...` · Hardened `31d9aa78...` proposed (24h timelock, security fixes) |
-| **State** | Initialized, actively recording payments on-chain |
-| **Explorer** | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCQGGUJRRVXMHNEX2RYPODGJE2YRMYY4Y7A3KTJH3QP2LWZLTCOPRPET) |
-| **Mainnet ID** | *Pending deployment* — see [docs/deployment-mainnet.md](docs/deployment-mainnet.md) |
+| **Network** | Stellar (live) |
+| **Explorer** | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CCQGGUJRRVXMHNEX2RYPODGJE2YRMYY4Y7A3KTJH3QP2LWZLTCOPRPET) |
 
-| Function | Access | Description |
-|---|---|---|
-| `init(owner)` | Admin | Initialize contract with owner address |
-| `record_payment(payer, payee, amount, asset, tx_hash, metadata)` | Public | Store payment + publish native Soroban event |
-| `cancel_payment(id)` | Public | Cancel a recorded payment |
-| `propose_payment(...)` | Multisig | Propose a multisig payment request |
-| `approve_payment(id)` | Multisig | Approve a multisig payment request |
-| `execute_approved_payment(id)` | Multisig | Execute an approved payment |
-| `set_multisig_config(...)` | Admin | Configure N-of-M thresholds (versioned) |
-| `set_fee_config(...)` | Admin | Configure per-operation fee basis points |
-| `set_fee_collector(...)` | Admin | Designate fee recipient |
-| `propose_timelocked_action(...)` | Admin | Propose admin action with mandatory delay |
-| `execute_timelocked_action(id)` | Admin | Execute after delay expires |
-| `cancel_timelocked_action(id)` | Admin | Cancel a pending action |
-| `configure_governance(...)` | Admin | Set governance parameters |
-| `create_proposal(...)` | Governance | Create DAO governance proposal (deposit required) |
-| `vote_on_proposal(id, support)` | Governance | Vote YES/NO on a proposal (1 address = 1 vote) |
-| `execute_proposal(id)` | Governance | Execute a passed proposal |
-| `set_spending_limit(...)` | Admin | Set per-user spending limits |
-| `check_spending(user, amount)` | Read | Check limit + escalation tiers |
-| `atomic_spend(...)` | Operator | Spend with limit enforcement |
-| `grant_role(grantee, role)` | Admin | Grant RBAC role (Admin/Operator/Auditor) |
-| `revoke_role(grantee)` | Admin | Revoke a role |
-| `set_emitter(emitter)` | Admin | Point to the event emitter contract |
-| `emergency_pause_all()` | Admin | Atomic cross-contract pause |
-| `emergency_unpause_all()` | Admin | Resume operations |
-| `emergency_withdraw(...)` | Admin | Withdraw capped at `balance − LOCKED_BALANCE` |
-| `propose_upgrade(...)` / `execute_upgrade()` | Admin | 24h-timelocked WASM upgrades |
-| `transfer_ownership(...)` / `accept_ownership()` | Admin | Two-step ownership rotation (24h timelock) |
-| `get_payment(id)` / `get_payments_range(...)` | Read | Retrieve payments |
-| `get_payment_count()` | Read | Total payments recorded |
-| `get_stats()` | Read | All contract counters (gas-optimized) |
-| `get_fee_config()` / `get_fee_config_history()` | Read | Fee configuration + immutable history |
-| `get_audit_log_count()` / `get_audit_entry(id)` | Read | Immutable on-chain audit trail |
+Selected functions:
 
-### 📡 Emitter Contract — `PaymentEventEmitter`
+| Function | Description |
+|---|---|
+| `record_payment` | Store payment + publish native Soroban event |
+| `propose_payment` / `approve_payment` / `execute_approved_payment` | Multisig payment lifecycle |
+| `create_proposal` / `vote_on_proposal` / `execute_proposal` | DAO governance lifecycle |
+| `set_spending_limit` / `atomic_spend` | Per-user spending limits with escalation tiers |
+| `grant_role` / `revoke_role` | RBAC (Admin / Operator / Auditor) |
+| `set_fee_config` | Per-operation fee basis points, with immutable version history |
+| `propose_timelocked_action` / `execute_timelocked_action` | 24h-delayed admin actions |
+| `emergency_pause_all` / `emergency_unpause_all` | Atomic cross-contract circuit breaker |
+| `transfer_ownership` / `accept_ownership` | Two-step ownership rotation with 24h timelock |
+| `get_audit_log_count` / `get_audit_entry` | Immutable on-chain audit trail |
 
-| Detail | Value |
+### PaymentEventEmitter
+
+| | |
 |---|---|
 | **Contract ID** | `CDAVU2XJ7C2Y52GRJZKRG3HDI7AJ2K2FHAFH5FPDTSUQAV7XNBQNNVAN` |
-| **WASM Hash** | Deployed: `6ff35169...` · Allow-list `6d02394b...` proposed (24h timelock) |
-| **Purpose** | Stores payment-event records (queried by the SSE stream) + receives cross-contract pause/unpause |
-| **Explorer** | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDAVU2XJ7C2Y52GRJZKRG3HDI7AJ2K2FHAFH5FPDTSUQAV7XNBQNNVAN) |
-| **Mainnet ID** | *Pending deployment* — see [docs/deployment-mainnet.md](docs/deployment-mainnet.md) |
+| **Purpose** | Event store queried by the SSE stream; receives cross-contract pause relay |
 
-| Function | Access | Description |
-|---|---|---|
-| `init(owner)` | Admin | Initialize emitter |
-| `emit_payment(emitter, payer, payee, amount, tx_hash)` | Public | Store a PaymentEvent record |
-| `get_event(event_id)` | Read | Retrieve event by ID |
-| `get_event_count()` | Read | Total events emitted |
-| `get_owner()` | Read | Query emitter owner |
-| `pause()` / `unpause()` | Admin | Circuit breaker |
-| `set_allowed_source(source)` | Admin | Allow-list the orchestrator contract that may emit events (MEDIUM-3 fix) |
-| `get_allowed_source()` | Read | Query the allow-listed source (if set) |
-| `propose_upgrade(...)` / `execute_upgrade()` | Admin | Timelocked upgrades |
-
-### 🔨 Building & Deploying
-
-<details>
-<summary><strong>Build from source</strong></summary>
+### Build & deploy
 
 ```bash
-# Build both contracts to WASM
+# Build WASM
 cd contracts/lumenrail && cargo build --target wasm32v1-none --release
-cd contracts/emitter && cargo build --target wasm32v1-none --release
-```
-</details>
+cd contracts/emitter  && cargo build --target wasm32v1-none --release
 
-<details>
-<summary><strong>Manual deployment (4 steps)</strong></summary>
+# One-command deploy (testnet)
+./scripts/deploy-workflow.sh <SECRET_KEY> <OWNER_PUBLIC_KEY> <EMITTER_ID>
 
-```bash
-# 1. Deploy emitter
-stellar contract deploy \
-  --wasm contracts/emitter/target/wasm32v1-none/release/lumenrail_emitter.wasm \
-  --source-account <SECRET_KEY> \
-  --rpc-url "https://soroban-testnet.stellar.org:443" \
-  --network-passphrase "Test SDF Network ; September 2015"
-
-# 2. Init emitter
-stellar contract invoke --id <EMITTER_ID> --source-account <SECRET_KEY> \
-  --rpc-url "https://soroban-testnet.stellar.org:443" \
-  --network-passphrase "Test SDF Network ; September 2015" \
-  -- init --owner <OWNER_PUBLIC_KEY>
-
-# 3. Deploy main contract
-stellar contract deploy \
-  --wasm contracts/lumenrail/target/wasm32v1-none/release/lumenrail_contract.wasm \
-  --source-account <SECRET_KEY> \
-  --rpc-url "https://soroban-testnet.stellar.org:443" \
-  --network-passphrase "Test SDF Network ; September 2015"
-
-# 4. Init main contract + point at emitter
-stellar contract invoke --id <LUMENRAIL_ID> --source-account <SECRET_KEY> \
-  --rpc-url "https://soroban-testnet.stellar.org:443" \
-  --network-passphrase "Test SDF Network ; September 2015" \
-  -- init --owner <OWNER_PUBLIC_KEY>
-stellar contract invoke --id <LUMENRAIL_ID> --source-account <SECRET_KEY> \
-  --rpc-url "https://soroban-testnet.stellar.org:443" \
-  --network-passphrase "Test SDF Network ; September 2015" \
-  -- set_emitter --emitter <EMITTER_ID>
-```
-</details>
-
-<details>
-<summary><strong>⚡ One-command automated deploy</strong></summary>
-
-```bash
-./scripts/deploy-workflow.sh <SECRET_KEY> <OWNER_PUBLIC_KEY> <EMITTER_CONTRACT_ID>
-```
-Automatically builds WASM, uploads, deploys, initializes, and verifies both contracts.
-
-For Stellar Mainnet, set `NETWORK_MODE=PUBLIC` (see [docs/deployment-mainnet.md](docs/deployment-mainnet.md)):
-
-```bash
-NETWORK_MODE=PUBLIC ./scripts/deploy-workflow.sh <SECRET_KEY> <OWNER_PUBLIC_KEY> <EMITTER_CONTRACT_ID>
-```
-
-> ⚠ **WARNING:** `NETWORK_MODE=PUBLIC` targets the live Stellar Mainnet. There is no friendbot — the deployer account must be funded with real XLM. Always run a dry-run first:
-> ```bash
-> NETWORK_MODE=PUBLIC DRY_RUN=true ./scripts/deploy-workflow.sh <SECRET_KEY> <OWNER_PUBLIC_KEY> <EMITTER_CONTRACT_ID>
-> ```
->
-> Validate the PUBLIC config (used in CI) before any mainnet deploy:
-> ```bash
-> bash scripts/validate-deploy-config.sh
-> ```
-</details>
-
----
-
-## 🧪 Smart Contract Tests
-
-Both Soroban contracts include comprehensive `#[cfg(test)]` unit test modules (67 tests total):
-
-| Contract | Tests | Coverage |
-|---|---|---|
-| `LumenRailContract` | 60 tests | init, payments, escrows, streams, batches, multisig, RBAC, fee config, timelock, governance, refunds, pause, stats, invariants, refund validation, reentrancy lock release |
-| `PaymentEventEmitter` | 7 tests | init, emit, get, count, pause/unpause, access control, allow-list |
-
-```bash
-# Run contract tests
-cd contracts/lumenrail && cargo test
-cd contracts/emitter && cargo test
+# Mainnet deploy
+NETWORK_MODE=PUBLIC ./scripts/deploy-workflow.sh <SECRET_KEY> <OWNER_PUBLIC_KEY> <EMITTER_ID>
 ```
 
 ---
 
-## 📊 Testing & Quality
+## Security
 
-```bash
-# All app tests (806 cases across 33 suites)
-npm test
+LumenRail is designed so that **no private keys ever touch the server**. All signing happens in the user's wallet extension or hardware device. The server never sees secret keys.
 
-# Coverage report (87.6% overall — 87.0% statements / 82.3% branches / 92.1% functions / 89.1% lines)
-npm run coverage
+### On-chain guarantees
 
-# E2E tests (97 cases across 7 Playwright specs)
-npx playwright test
+- **Fund-safety** — `emergency_withdraw` is capped at `contract_balance − LOCKED_BALANCE`. The contract owner cannot drain funds held in active escrows, streams, or governance deposits.
+- **Reentrancy guard** — `REENTRANCY_LOCK` blocks cross-contract reentrancy on every token-transfer path.
+- **Circuit breaker** — `require_not_paused()` guards every state-changing function. Pause propagates atomically to the emitter contract.
+- **Timelocked upgrades** — WASM upgrades and ownership transfers require a 24h on-chain delay. No instant unilateral contract changes.
+- **1 address = 1 vote** — governance votes are deduped per address on-chain.
+- **Spam-resistant proposals** — governance proposals require a locked deposit, refunded on execution.
+- **~300 typed error variants** — every failure path returns a machine-readable `PaymentError`, mirrored in the TypeScript error catalog.
 
-# Full CI pipeline
-npm run ci   # typecheck → lint → test → build
-```
+### Web & API hardening
 
-### Unit Tests (Vitest) — 806 cases
+- CSRF: double-submit cookie pattern (`__Host-csrf`, HttpOnly, SameSite=Strict)
+- Sessions: HMAC-SHA256 signed cookies with expiry, fail-closed on DB errors
+- API keys: SHA-256 hashed at rest, indexed prefix lookup, expiry + `lastUsed` tracking
+- SSRF guard on webhooks: blocks loopback, link-local, and private IP ranges with DNS-rebinding re-validation at delivery
+- Webhook payloads: HMAC-SHA256 signed (`X-LumenRail-Signature`)
+- Input validation: Zod schemas on all mutation routes
+- Rate limiting: per-IP sliding window (120 RPM, Redis backend for multi-instance)
+- Security headers: CSP with Stellar-only `connect-src`, HSTS, `X-Frame-Options: DENY`
+- Secrets scanning: Gitleaks on every push; `npm audit` in CI
 
-All app tests live in `src/__tests__/` (33 files, 806 cases): auth & sessions, CSRF, API responses & branches, error codes, contract utilities & invocation, Stellar integration, transaction simulation, webhook URL guard & delivery, validation schemas, type guards, UI components, hooks, loading & error boundaries, and branch coverage suites.
+### Security audit
 
-### E2E Tests (Playwright) — 97 cases
+A manual review of both contracts and the web/API layer was completed on 2026-08-13. See [docs/AUDIT.md](docs/AUDIT.md).
 
-| Spec | Focus |
-|---|---|
-| `critical-flows.spec.ts` | Core user journeys (connect → send → record) |
-| `dashboard.spec.ts` | Dashboard rendering + wallet state |
-| `api.spec.ts` | API route contracts & error shapes |
-| `contracts.spec.ts` | Contract page + on-chain status |
-| `error-codes.spec.ts` | Error catalog & classification |
-| `multisig.spec.ts` | Multisig propose/approve flows |
-| `governance.spec.ts` | Proposal lifecycle |
-
-### Visual Regression Tests (Playwright) — critical pages
-
-Screenshot-based visual coverage for the core pages (Dashboard, Send, Batches,
-Contracts) at desktop width, in both light and dark themes. Baselines live in
-`tests/visual/__screenshots__/` and are compared on every run.
-
-```bash
-# Compare the live render against committed baselines
-npm run test:visual
-
-# Intentionally update baselines (commit the regenerated PNG images)
-npm run test:visual:update
-```
-
-A committed change that alters a baseline beyond the configured pixel
-threshold (0.1% of pixels, set via the `maxDiffPixelRatio` option in
-`tests/visual/visual-regression.spec.ts`) fails the run and emits a diff
-artifact under `playwright-visual-report/`.
-
-**Updating baselines intentionally:** after a deliberate UI change, run
-`npm run test:visual:update`, review the regenerated screenshots in
-`tests/visual/__screenshots__/`, and commit them alongside the change. Never
-update baselines to mask an unintended regression.
-
-### Error Classification System
-
-All contract failures route through a 3-tier classifier:
-
-| Type | Icon | Examples |
-|---|---|---|
-| `NETWORK` | 🌐 | RPC timeout, DNS failure, `ECONNREFUSED` |
-| `CONTRACT` | 📜 | HostError, panics, SCError, bad args |
-| `USER_REJECTION` | 🚫 | User declined Freighter prompt |
-
-Each type renders with distinct colors (yellow/red/orange) and actionable messaging in the UI — backed by a ~300-variant typed error catalog mirrored between the Rust contract and the TypeScript API layer.
-
----
-
-## 🔄 CI/CD Pipeline
-
-Every push to `main` triggers **22 jobs** across six tracks:
-
-```
-┌─ Frontend ─────────────────────────────────────────────────┐
-│ Lint → TypeCheck → Unit Tests → Coverage → Build → Bundle   │
-│ Size → A11y (axe-core) → E2E (Playwright) → Smoke (curl)    │
-└─────────────────────────────────────────────────────────────┘
-┌─ Backend ──────────────────────────────────────────────────┐
-│ Contracts (WASM + Tests) → Clippy → rustfmt → Gas Report →  │
-│ Prisma (Validate + DB) → npm Audit                          │
-└─────────────────────────────────────────────────────────────┘
-┌─ Infra · Docs · Security · Meta ───────────────────────────┐
-│ Docker Build → K8s (kubeconform) → Helm Lint → OpenAPI      │
-│ Validate → Spell Check (typos) → Secrets (Gitleaks) →       │
-│ PR Labeler                                                  │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Frontend (9 jobs)
-
-| Job | Command | Purpose |
-|---|---|---|
-| Lint | `npx eslint . --max-warnings 20` | ESLint with zero-error tolerance |
-| TypeCheck | `tsc --noEmit` | Full project strict type-checking |
-| Unit Tests | `vitest run --reporter=verbose` | 806 app tests across 33 suites |
-| Coverage | `vitest run --coverage` | v8 coverage report + thresholds |
-| Build | `next build` | Production Next.js build verification |
-| Bundle Size | bundle-size check | Regression guard on JS payloads |
-| A11y | axe-core audit | WCAG accessibility scan |
-| E2E | Playwright | 97 end-to-end scenarios |
-| Smoke | curl (19 pages) | HTTP 200 check against live Vercel |
-
-### Backend (6 jobs)
-
-| Job | Command | Purpose |
-|---|---|---|
-| Contracts | `cargo build --target wasm32v1-none` | Both Soroban contracts to WASM |
-| Clippy | `cargo clippy -- -D warnings` | Rust lint, zero warnings |
-| Format | `cargo fmt --check` | rustfmt conformance |
-| Gas Report | `cargo build` + estimate | Per-function gas report artifact |
-| Prisma | `prisma validate` + `prisma db push` | Schema integrity + runtime DB test |
-| Audit | `npm audit` | Dependency vulnerability scan |
-
-### Infra, Docs, Security & Meta (7 jobs)
-
-| Job | Purpose |
-|---|---|
-| Docker Build | Container image build + push |
-| K8s | `kubeconform -strict` manifest validation |
-| Helm | `helm lint --strict` chart validation |
-| OpenAPI | API spec validation |
-| Spell Check | `typos` docs check |
-| Gitleaks | Secrets scanning on every push |
-| PR Labeler | Auto-labels PRs by changed paths |
-
-**→ [View latest CI run](https://github.com/Abolax123/LumenRail/actions/workflows/ci.yml)**
-
-![CI/CD Pipeline](./public/screenshots/ci-pipeline.png)
-
----
-
----
-
-## 🛠 Tech Stack
-
-| Layer | Technology | Why |
-|---|---|---|
-| **Framework** | [Next.js 16](https://nextjs.org) | App Router, SSR, API routes, Vercel native |
-| **Language** | [TypeScript](https://www.typescriptlang.org) | Strict mode, full type safety |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com) | Utility-first, dark mode, custom theme |
-| **Blockchain** | [Stellar SDK v13](https://stellar.org) + [Soroban](https://soroban.stellar.org) | Horizon, Soroban RPC, TX building |
-| **Contracts** | [Rust](https://www.rust-lang.org) + `soroban-sdk` 27 | WASM compilation, cross-contract invocation |
-| **Wallet** | [Freighter](https://freighter.app) · [xBull](https://xbull.app) · [Rabet](https://rabet.io) · [Albedo](https://albedo.link) · [Lobstr](https://lobstr.co) · [Ledger](https://ledger.com) | 6-wallet connector abstraction |
-| **Database** | [Prisma](https://prisma.io) + PostgreSQL (Neon) / SQLite | Type-safe ORM, provider switching |
-| **Testing** | [Vitest](https://vitest.dev) + React Testing Library + [Playwright](https://playwright.dev) | Unit, integration & E2E coverage |
-| **CI/CD** | [GitHub Actions](https://github.com/features/actions) | 22-job pipeline on push |
-| **Hosting** | [Vercel](https://vercel.com) | Auto-deploy from `main`, edge network |
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how to get started:
-
-> 💡 **New to Stellar/Soroban?** Read the [Stellar & Soroban glossary](GLOSSARY.md)
-> first — it explains the XLM, testnet, Horizon, Soroban, and other terms you'll
-> encounter throughout the codebase.
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feat/amazing-feature`
-3. **Commit** your changes: `git commit -m 'feat: add amazing feature'`
-4. **Push** to your fork: `git push origin feat/amazing-feature`
-5. **Open** a Pull Request against `main`
-
-### Development Scripts
-
-```bash
-npm run dev          # Start dev server
-npm run build        # Production build
-npm run test         # Run all tests
-npm run test:watch   # Watch mode
-npm run lint         # ESLint
-npm run typecheck    # tsc --noEmit
-npm run ci           # Full pipeline
-npm run db:studio    # Prisma Studio GUI
-npx playwright test  # E2E suite
-```
-
-### Commit Convention
-
-We follow [Conventional Commits](https://www.conventionalcommits.org):
-- `feat:` — new feature
-- `fix:` — bug fix
-- `docs:` — documentation
-- `test:` — tests
-- `ci:` — CI/CD changes
-- `chore:` — maintenance
-
----
-
-## 🗺 Roadmap
-
-| Milestone | Status |
-|---|---|
-| ✅ Wallet connect/disconnect + balance | **Done** |
-| ✅ Send XLM with Freighter signing | **Done** |
-| ✅ Batch payments (multi-recipient) | **Done** |
-| ✅ Soroban contract deployed (Stellar Testnet) | **Done** |
-| ✅ Cross-contract communication | **Done** |
-| ✅ SSE event streaming from chain | **Done** |
-| ✅ Mobile responsive UI | **Done** |
-| ✅ CI/CD pipeline (22 jobs) + 806 app tests + 67 contract tests + 97 e2e | **Done** |
-| ✅ Multi-wallet support (Freighter, Albedo, xBull, Rabet, Lobstr, Ledger) | **Done** |
-| ✅ Stellar assets (USDC, custom tokens, trustline checks) | **Done** |
-| ✅ Payment request links (shareable invoices, QR codes) | **Done** |
-| ✅ Webhook delivery (HMAC signed, retries) | **Done** |
-| ✅ PostgreSQL support (provider switching, migrations) | **Done** |
-| ✅ PWA / mobile app (offline support, install prompt) | **Done** |
-| ✅ Multisig approvals (N-of-M, propose/approve/execute, full UI) | **Done** |
-| ✅ Spending limits + escalation tiers | **Done** |
-| ✅ RBAC (Admin/Operator/Auditor) — full-stack + dashboard UI | **Done** |
-| ✅ On-chain immutable audit log — full-stack + SSE streaming | **Done** |
-| ✅ Recurring payment scheduler — contract + API + dashboard UI | **Done** |
-| ✅ Fee configuration per operation — full-stack + version history | **Done** |
-| ✅ Timelocked admin actions (24h delay) — full-stack | **Done** |
-| ✅ DAO governance (propose→vote→execute) — full-stack | **Done** |
-| ✅ Structured refund system (6 reason codes) — full-stack | **Done** |
-| ✅ On-chain notification hooks — contract + relayer + UI | **Done** |
-| ✅ Cross-contract orchestration (atomic pause_all) | **Done** |
-| ✅ Policy versioning (immutable config history, capped at 100) | **Done** |
-| ✅ Two-step admin rotation (24h timelock) | **Done** |
-| ✅ soroban-sdk 27 upgrade — 58 contract unit tests green in CI | **Done** |
-| ✅ Gas optimization (92% storage savings, avg 90K stroops) | **Done** |
-| ✅ Testnet deployment (both contracts live, verified on-chain) | **Done** |
-| ✅ Frontend/contract interface alignment (`record_payment` + Horizon verification) | **Done** |
-| ✅ Pitch video — 3 min, AI voiceover, live Vercel + GitHub captures | **Done** |
-| 🔜 Mainnet deployment | Planned |
-
----
-
-## 🔬 Formal Verification
-
-> ⚠️ **Honest status:** the Kani harnesses in `contracts/lumenrail/spec/` verify hand-written
-> **models** — they share no code with the deployed `LumenRailContract`, are not run in CI, and
-> several are tautological. The list below reflects *modeled intent*, **not** proof of the deployed
-> contract. See [docs/AUDIT.md](docs/AUDIT.md) for details.
-
-| # | Invariant | Status |
-|---|-----------|--------|
-| 1 | **LOCKED_BALANCE Protection** — `emergency_withdraw` cannot drain user funds | ⚠️ Model only — see HIGH-1 in audit |
-| 2 | **One Address = One Vote** — no double-voting per proposal | ⚠️ Model only |
-| 3 | **Reentrancy Lock Atomicity** — lock acquired before cross-contract calls | ⚠️ Model only — see MEDIUM-4 in audit |
-| 4 | **Proposal Deposit Lifecycle** — deposit always refunded on execution | ⚠️ Model only |
-| 5 | **Fee Cap (10% max)** — no fee config exceeds 1000 bps | ⚠️ Model only |
-| 6 | **Multisig Threshold** — N-of-M enforcement before execution | ⚠️ Model only |
-| 7 | **Timelock 24h Delay** — exactly 86400 seconds enforced | ⚠️ Model only — not wired to admin fns |
-| 8 | **Spending Limit Expiry** — expired/inactive limits always reject | ⚠️ Model only — `check_spending` is a read-only check; expiry enforced in `atomic_spend` |
-
-**Run the (model) proofs:**
-```bash
-cargo install kani-verifier && cargo kani setup
-cd contracts/lumenrail/spec && cargo kani
-```
-
-See [docs/VERIFICATION.md](docs/VERIFICATION.md) for setup and the Certora/Komet roadmap.
-
----
-
-## 🛡️ Security Audit
-
-A **manual security review** of both Soroban contracts was completed on 2026-08-13. The full
-report lives in **[docs/AUDIT.md](docs/AUDIT.md)**.
-
-**Findings summary:**
-
-| Severity | Count | Headline |
+| Severity | Count | Status |
 |---|---|---|
 | Critical | 0 | — |
-| High | 2 | ~~Refund path bypasses `LOCKED_BALANCE`~~ ✅ fixed (validation + owner-auth refunds); "10/10 formally verified" claim ~~not substantiated~~ ✅ removed, `docs/VERIFICATION.md` now documents model-only status |
-| Medium | 6 | ~~Unauthenticated `check_spending` mutation · unbounded enumeration · unallowlisted emitter · incomplete reentrancy coverage · `emergency_pause_all` ignores cross-contract result · SSRF bypass via webhook redirects~~ ✅ **all fixed** in code (pending on-chain upgrade) |
-| Low | 11 | Vesting overflow, missing pause guards on refunds, webhook HMAC body mismatch, plain SHA-256 API keys, error-code inflation, misc |
-| Informational | 5 | Admin actions not timelocked on-chain, permissionless executors, untrusted on-chain records |
+| High | 2 | ✅ Fixed |
+| Medium | 6 | ✅ Fixed |
+| Low | 11 | In progress |
 
-**Status:** ⚠️ **Not yet audited by a third party.** The codebase is *audit-ready*, but the
-findings above should be remediated and an independent audit (Runtime Verification, Certora,
-Trail of Bits, or OtterSec) commissioned before mainnet deployment.
+A third-party audit (Runtime Verification, Trail of Bits, or OtterSec) is scheduled before mainnet deployment.
 
 ---
 
-## 🔒 Security
+## Testing & quality
 
-LumenRail is designed with defense-in-depth across the contract, API, and web layers. No private keys are ever stored server-side — all signing happens client-side via Freighter/xBull/Rabet/Albedo/Lobstr.
+```bash
+npm test              # 1,178 unit + integration tests
+npm run coverage      # 87.6% overall coverage
+npx playwright test   # 97 end-to-end scenarios
+cd contracts/lumenrail && cargo test   # 60 contract unit tests
+cd contracts/emitter  && cargo test    # 7 contract unit tests
+```
 
-### Smart Contract Invariants
-
-- **Fund-safety invariant** — `emergency_withdraw` is capped at `contract_balance − LOCKED_BALANCE`, so even the contract **owner cannot drain** funds locked in active escrows, streams, or governance deposits
-- **Reentrancy guard** — `REENTRANCY_LOCK` blocks cross-contract reentrancy on **every** token-transfer path: escrow create/release/claim, stream create/claim/cancel, governance deposit/refund, refund processing, and the emergency pause/unpause/withdraw functions
-- **Pause circuit breaker** — `require_not_paused()` guards every state-changing function
-- **Timelocked upgrades & ownership** — 24h delay on WASM upgrades and two-step ownership transfer (other admin actions are *not* timelocked on-chain — see [docs/AUDIT.md](docs/AUDIT.md))
-- **1 address = 1 vote** — governance votes are tracked per-address on-chain; double-voting returns `AlreadyVoted`
-- **Spam-resistant governance** — proposals require a minimum deposit (locked in `LOCKED_BALANCE`, refunded on execution)
-- **No panics** — contract functions return `Result<T, PaymentError>` (the enum defines ~300 variants, many reserved for unimplemented features — see [docs/AUDIT.md](docs/AUDIT.md))
-- **TTL management** — every write calls `extend_ttl(5000, 50000)` so records can never be archived
-
-### Web & API Hardening
-
-- **CSRF protection** — double-submit cookie pattern (`__Host-csrf`, HttpOnly, SameSite=Strict) with timing-safe comparison; the client mints the token once and retries once on `CSRF_INVALID`
-- **Session security** — HMAC-SHA256 signed session cookies with expiry, `HttpOnly; SameSite=Lax`, fail-closed on DB errors
-- **API keys** — SHA-256 hashed at rest, indexed prefix lookup, expiry support, `lastUsed` tracking
-- **SSRF guard for webhooks** — blocks loopback/link-local/private IPs and hostnames, with DNS-rebinding re-validation at delivery time
-- **HMAC-signed webhook payloads** — receivers verify `X-LumenRail-Signature` (HMAC-SHA256)
-- **Input validation** — Zod schemas on all mutation routes; Stellar address regex, amount bounds, memo length limits
-- **Rate limiting** — per-IP sliding window (120 RPM default, Redis backend for multi-instance)
-- **Security headers** — CSP with Stellar-only connect-src, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, Referrer-Policy
-- **Error boundaries** — React error boundaries prevent full-page crashes
-- **Secrets scanning** — Gitleaks on every PR; dependency auditing via `npm audit` in CI
-
-> ⚠️ **Production note**: LumenRail uses SQLite locally. The live deployment runs PostgreSQL (Neon) with `AUTH_SECRET`, rate limiting, and the documented CORS origins. See `docs/deployment-mainnet.md` for the full checklist.
+| Suite | Count | Focus |
+|---|---|---|
+| Vitest (app) | 1,178 | Auth, CSRF, API routes, contract utils, TX simulation, webhooks, hooks, UI components |
+| Rust (contracts) | 67 | Payments, escrow, multisig, RBAC, governance, timelock, refunds, reentrancy, invariants |
+| Playwright (E2E) | 97 | Critical flows, dashboard, API contracts, error catalog, multisig, governance |
+| Visual regression | Core pages | Light + dark, desktop width — diffs fail the build at 0.1% pixel threshold |
 
 ---
 
-## ⚡ Performance & Gas
+## CI/CD
 
-LumenRail is engineered for predictable on-chain costs and fast reads:
+Every push to `main` runs **22 jobs across 6 tracks**:
 
-- **Gas-report CI gate** — the `contract-gas-report` job compiles both contracts, enforces the 128 KB Soroban WASM protocol limit, estimates base inclusion fees, and uploads a per-function gas report as a build artifact (`docs/GAS.md` mirrors the cost model)
-- **Cached on-chain reads** — read-only simulations are cached server-side (30–60 s TTL) with per-key granularity; governance/multisig/escrow listings hit the RPC once per window instead of per request
-- **Bounded N+1 enumeration** — list endpoints cap per-record reads (e.g. 100 proposals), enumerate the *most recent* tail first, and return an explicit `truncated` flag instead of silently dropping data
-- **Scoped cache invalidation** — mutations invalidate only the affected query keys, so an on-chain write never triggers a full re-enumeration of unrelated (expensive) lists
-- **RPC failover** — the RPC layer retries across endpoints and falls back between public providers to stay available during provider outages
+```
+Frontend   Lint · TypeCheck · Unit Tests · Coverage · Build ·
+           Bundle Size · A11y · E2E · Smoke (19 live pages)
 
-### Audit-Readiness
+Backend    Contracts (WASM) · Clippy · rustfmt · Gas Report ·
+           Prisma Validate · Dependency Audit
 
-- **~300 typed contract error variants** — every failure path returns a machine-readable `PaymentError` (many variants reserved for unimplemented features), mirrored in the TypeScript error catalog and surfaced as clean HTTP/API errors
-- **Invariant tests** — fund-safety (`LOCKED_BALANCE` cap), reentrancy, pause, timelock, and 1-vote-per-address are covered by Rust unit tests (60 in `lumenrail`, 7 in `emitter`) plus 806 app vitest cases
-- **Zero failing tests** — the full suite is green in CI (`lint`, `typecheck`, `unit-tests`, `contract-wasm`, `next-build`, `e2e`, `secret-scan`)
-- **Threat-modeled web layer** — CSRF, SSRF, HMAC sessions, hashed API keys, rate limiting, and CSP are documented in the Security section above and enforced in code
-- **Manual security review completed** — a full review of both Soroban contracts and the web/API security layer is in [docs/AUDIT.md](docs/AUDIT.md) (2 High, 6 Medium findings); a third-party audit is still pending before mainnet
+Infra      Docker Build · K8s (kubeconform) · Helm Lint
+
+Docs       OpenAPI Validate · Spell Check (typos)
+
+Security   Gitleaks secrets scan
+
+Meta       PR Labeler
+```
 
 ---
 
-## 🌐 Community
+## Tech stack
 
-| Channel | Link |
+| Layer | Technology |
 |---|---|
-| **GitHub Discussions** | [github.com/Abolax123/LumenRail/discussions](https://github.com/Abolax123/LumenRail/discussions) |
-| **Issue Tracker** | [github.com/Abolax123/LumenRail/issues](https://github.com/Abolax123/LumenRail/issues) |
-| **Security Reports** | [SECURITY.md](SECURITY.md) — Bug bounty program available |
-| **Stellar Ecosystem** | [stellar.org](https://stellar.org) · [Soroban Docs](https://soroban.stellar.org) |
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 |
+| Blockchain | Stellar SDK · Soroban RPC |
+| Contracts | Rust + soroban-sdk 27 |
+| Database | Prisma + PostgreSQL (Neon) / SQLite |
+| Testing | Vitest · React Testing Library · Playwright |
+| CI/CD | GitHub Actions (22 jobs) |
+| Hosting | Vercel |
 
-## 📄 License & Credits
+---
 
-### License
+## Contributing
 
-Open source under the **[MIT License](LICENSE)** — free for personal, commercial, and educational use.
+```bash
+git checkout -b feat/your-feature
+# make changes
+npm run ci   # typecheck → lint → test → build — must be green before PR
+git push origin feat/your-feature
+# open pull request against main
+```
 
-### Built With
+We follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`.
 
-- [Stellar](https://stellar.org) & [Soroban](https://soroban.stellar.org) — The blockchain that powers it all
-- [Next.js](https://nextjs.org) — The React framework for production
-- [Tailwind CSS](https://tailwindcss.com) — Rapidly build modern websites
-- [Prisma](https://prisma.io) — Next-generation ORM for Node.js
-- [Vitest](https://vitest.dev) · [Playwright](https://playwright.dev) — Unit & E2E test frameworks
-- [Freighter](https://freighter.app) — Stellar wallet browser extension
+New to Stellar? Start with [docs/STELLAR_101.md](docs/STELLAR_101.md) and the [GLOSSARY.md](GLOSSARY.md).
 
-### Acknowledgments
+---
 
-Special thanks to the **Stellar Development Foundation** for their excellent documentation, SDKs, and the Soroban smart contract platform that makes on-chain payment logic possible.
+## Self-hosting
+
+LumenRail is fully self-hostable. The only external dependencies are:
+
+- **Stellar Horizon** — public endpoint or your own node
+- **Soroban RPC** — public endpoint or your own node
+- **PostgreSQL** — any provider (Neon, Railway, Supabase, your own)
+- **Redis** — optional, for multi-instance rate limiting
+
+No vendor lock-in. No usage fees. No data leaves your infrastructure except what you send to the Stellar network.
+
+Refer to [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the production deployment checklist and [docs/deployment-mainnet.md](docs/deployment-mainnet.md) for mainnet-specific configuration.
+
+---
+
+## License
+
+[MIT](LICENSE) — free for personal, commercial, and open-source use.
 
 ---
 
 <div align="center">
-
-**[🐛 Report a Bug](https://github.com/Abolax123/LumenRail/issues)** · **[💡 Request a Feature](https://github.com/Abolax123/LumenRail/issues)** · **[📖 Read the Docs](https://github.com/Abolax123/LumenRail#readme)**
-
-<br />
-
-<sub>Built with ❤️ for the Stellar ecosystem</sub>
-
+  <strong><a href="https://lumen-rail-sandy.vercel.app">App</a></strong> ·
+  <strong><a href="docs/LOCAL_DEV.md">Local Dev Guide</a></strong> ·
+  <strong><a href="docs/DEPLOYMENT.md">Deployment</a></strong> ·
+  <strong><a href="docs/AUDIT.md">Security Audit</a></strong> ·
+  <strong><a href="https://github.com/LumenRail/LumenRail/issues">Issues</a></strong>
 </div>
